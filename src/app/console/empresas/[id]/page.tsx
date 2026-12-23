@@ -68,7 +68,8 @@ export default async function EmpresaPage({ params }: { params: Promise<{ id: st
           {e.status === "not_authorized" && e.status_detail && (
             <p className="mt-3 text-sm text-rose-300">SUNAT dijo: {e.status_detail}</p>
           )}
-          {(e.status === "not_authorized" || e.status === "pending") && (
+          {e.status === "rejected" && e.status_detail && <p className="mt-3 text-sm text-rose-300">Motivo: {e.status_detail}</p>}
+          {["not_authorized", "pending", "in_review", "rejected"].includes(e.status) && (
             <p className="mt-3 text-sm text-muted">
               ¿Algo no cuadra?{" "}
               <a className="font-medium text-violet-400 hover:text-violet-300" href="https://wa.me/51955184284" target="_blank" rel="noreferrer">
