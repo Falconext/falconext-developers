@@ -5,12 +5,22 @@ export const ESTADO: Record<Empresa["status"], { texto: string; clase: string; d
   pending_setup: {
     texto: "Prueba",
     clase: "bg-amber-signal/15 text-amber-signal",
-    detalle: "Prueba todo con una clave sk_test_: se valida de verdad y no se emite nada. Para emitir comprobantes reales, pasa a producción.",
+    detalle: "Prueba todo con una clave sk_test_: se valida de verdad y no se emite nada. Para emitir comprobantes reales, pide pasar a producción.",
   },
-  pending: {
+  in_review: {
     texto: "En revisión",
     clase: "bg-sky-500/15 text-sky-300",
-    detalle: "Estamos habilitándola ante SUNAT. Suele tomar unas 24 horas.",
+    detalle: "Estamos comprobando que la empresa sea tuya. Te escribimos por correo apenas la aprobemos; mientras tanto sigue probando con tu clave sk_test_.",
+  },
+  rejected: {
+    texto: "No aprobada",
+    clase: "bg-rose-500/15 text-rose-300",
+    detalle: "No aprobamos esta empresa para producción. Sigue disponible para probar.",
+  },
+  pending: {
+    texto: "Alta en SUNAT",
+    clase: "bg-sky-500/15 text-sky-300",
+    detalle: "Ya la aprobamos y la estamos habilitando ante SUNAT. Suele tomar unas 24 horas.",
   },
   active: {
     texto: "Producción",

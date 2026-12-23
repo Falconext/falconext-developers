@@ -134,7 +134,7 @@ export function Probador({
   empresas,
   inicial,
 }: {
-  empresas: { id: string; nombre: string; ruc: string; status: string }[];
+  empresas: { id: string; nombre: string; ruc: string; status: string; available_at?: string }[];
   inicial: string;
 }) {
   const [issuer, setIssuer] = useState(inicial);
@@ -151,7 +151,12 @@ export function Probador({
   // así un doble clic o un reintento no emite dos comprobantes.
   const [clave, setClave] = useState(() => crypto.randomUUID());
   const router = useRouter();
-  const enProduccion = empresas.find((e) => e.id === issuer)?.status === "active";
+  // Pasadas las 24 h del alta la API ya deja emitir; "active" llega recién con
+  // el primer comprobante que SUNAT acepta.
+  const elegida = empresas.find((e) => e.id === issuer);
+  const enProduccion =
+    elegida?.status === "active" ||
+    (elegida?.status === "pending" && !!elegida.available_at && new Date(elegida.available_at).getTime() <= Date.now());
 
   const cuerpo = useMemo(() => armarCuerpo({ issuer, tipo, moneda, cliente, items }), [issuer, tipo, moneda, cliente, items]);
   const codigos = useMemo(() => fragmentos(cuerpo), [cuerpo]);

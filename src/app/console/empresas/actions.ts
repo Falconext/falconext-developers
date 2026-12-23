@@ -10,7 +10,7 @@ export type Empresa = {
   trade_name?: string;
   address?: string;
   environment: "test" | "live";
-  status: "pending_setup" | "pending" | "active" | "not_authorized";
+  status: "pending_setup" | "in_review" | "rejected" | "pending" | "active" | "not_authorized";
   status_detail?: string;
   available_at?: string;
   created_at?: string;
@@ -29,7 +29,7 @@ export async function agregarEmpresa(ruc: string): Promise<{ ok: true; empresa: 
   }
 }
 
-/** Pasa la empresa a producción. No se puede deshacer: va con `confirm`. */
+/** Pide el pase a producción: lo aprueba el equipo de Krezka. No se puede deshacer: va con `confirm`. */
 export async function pasarAProduccion(id: string): Promise<{ ok: true; empresa: Empresa } | { ok: false; error: string }> {
   try {
     const empresa = await mypeApi<Empresa>(`/facturacion/consola/empresas/${encodeURIComponent(id)}/produccion`, {
@@ -40,6 +40,6 @@ export async function pasarAProduccion(id: string): Promise<{ ok: true; empresa:
     revalidatePath(`/console/empresas/${id}`);
     return { ok: true, empresa };
   } catch (e: any) {
-    return { ok: false, error: e?.message ?? "No se pudo pasar a producción." };
+    return { ok: false, error: e?.message ?? "No se pudo enviar la solicitud." };
   }
 }
